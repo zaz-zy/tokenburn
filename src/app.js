@@ -273,7 +273,8 @@ function renderBarChart(rows) {
     svg.appendChild(name);
     const bar = svgEl("rect", {
       x: padL, y: y + 4, width: w, height: rowH - 10, rx: 4,
-      fill: model.id === state.selected ? "var(--accent)" : "color-mix(in srgb, var(--accent) 55%, var(--surface))",
+      fill: "var(--accent)",
+      "fill-opacity": model.id === state.selected ? 1 : 0.55,
     });
     bar.addEventListener("mousemove", (e) =>
       showTip(`${model.name}<br><b>${fmtMoney(r.monthly)}/mo</b> · ${fmtMoney(r.perConversation)}/conv`, e.clientX, e.clientY));

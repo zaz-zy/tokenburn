@@ -2,6 +2,8 @@
 
 **LLM workload cost simulator** — know what your AI feature actually costs, before the invoice does.
 
+**Live: https://tokenburn-app.vercel.app**
+
 Per-token price tables answer "what does a token cost?" TokenBurn answers the question that
 actually matters: **"what will my feature cost in production?"** It simulates the multipliers
 that blow up real bills:
