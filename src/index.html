@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TokenBurn — LLM workload cost simulator</title>
+  <meta name="description" content="Simulate what your AI feature actually costs in production: conversation history growth, cache economics, retries, tool calls, and 12-month growth — across every major LLM." />
+  <meta property="og:title" content="TokenBurn — what will your AI feature actually cost?" />
+  <meta property="og:description" content="Per-token price tables lie. Simulate your real production workload across Claude, GPT, Gemini, DeepSeek, and Grok." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="logo"><span class="flame">🔥</span> TokenBurn</div>
+      <div class="tagline">LLM workload cost simulator</div>
+      <div class="price-date" id="priceDate"></div>
+    </header>
+
+    <section class="hero">
+      <h1>What will your AI feature <em>actually</em> cost?</h1>
+      <p>Per-token price tables ignore the things that blow up production bills:
+      conversation history that grows every turn, tool-call fan-out, retries, and
+      cache economics. Describe your workload — TokenBurn simulates the real
+      monthly burn across every major model.</p>
+    </section>
+
+    <div class="presets" id="presets" role="tablist" aria-label="Workload presets"></div>
+
+    <div class="layout">
+      <aside class="panel" id="controls" aria-label="Workload parameters"></aside>
+
+      <main>
+        <div class="callout" id="callout"></div>
+
+        <div class="panel">
+          <table class="results" id="resultsTable" aria-label="Cost comparison by model"></table>
+
+          <div class="chart-block">
+            <h3>Monthly cost by model</h3>
+            <p class="sub">Simulated production cost per month, current traffic</p>
+            <div id="barChart"></div>
+          </div>
+
+          <div class="chart-block">
+            <h3>12-month projection</h3>
+            <p class="sub">Compounding traffic growth · check models in the table to compare (max 5)</p>
+            <div id="lineChart"></div>
+          </div>
+
+          <div class="actions">
+            <button class="share" id="shareBtn">Copy shareable link</button>
+            <span class="share-note" id="shareNote">Link copied ✓</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <section class="methodology">
+      <h2>How the simulation works</h2>
+      <p>For each conversation, TokenBurn replays every API call your workload
+      implies. Each turn re-sends the system prompt <em>and the whole
+      conversation history</em>, so input tokens grow quadratically with turn
+      count — the single most under-estimated line item. Each tool call adds a
+      full extra pass over the context plus the tool result. Retries re-run
+      calls end-to-end. With caching on, the stable prefix is billed at the
+      provider's cache-read rate on hits and the write rate on misses
+      (Anthropic bills cache writes at 1.25×; other providers cache reads only).
+      Batch traffic gets the provider's async discount where one exists.</p>
+      <p>The <code>vs naive</code> column compares against what a plain
+      per-token calculator reports — one pass over system + input per turn, no
+      history, no tools, no retries. That gap is the invoice surprise.</p>
+      <p>Estimates are directional, not billing-grade: real token counts vary by
+      tokenizer and content, and long-context surcharges (e.g. Gemini &gt;200K
+      prompts) are not modeled.</p>
+    </section>
+
+    <footer class="site">
+      Prices verified <span id="priceDate2"></span> from official provider pricing pages
+      (Anthropic, OpenAI, Google, DeepSeek, xAI). Not affiliated with any provider.
+      Estimates only — validate against your own usage before budgeting.
+    </footer>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
