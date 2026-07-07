@@ -42,10 +42,10 @@ node --test test/calc.test.mjs
 Deploys anywhere static files go. For Vercel:
 
 ```sh
-vercel deploy src --prod
+cd src && vercel deploy --prod
 ```
 
-(`vercel.json` in the repo root configures `src/` as the site root.)
+(`src/vercel.json` carries the security headers.)
 
 ## Updating prices
 
